@@ -124,6 +124,26 @@ small, .gtitle { font-size: 0.875rem; line-height: 1.4; }
 }
 .top > b, .top .pill { max-width: 100%; overflow-wrap: anywhere; }
 .top-spacer { display: none; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.25rem;
+  border: 1px solid #343b78;
+  border-radius: 10px;
+  background: #0e1230;
+}
+.lang-switch button {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0;
+  background: transparent;
+  color: #aeb2d0;
+  letter-spacing: 0.04em;
+}
+.lang-switch button.on { background: #1e2450; color: #fff; }
+.lang-switch-sep { color: #4b55a0; padding: 0 0.1rem; user-select: none; }
 #menuBtn { display: inline-flex; }
 .page {
   max-width: 1100px;

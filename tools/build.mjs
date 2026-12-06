@@ -74,7 +74,7 @@ async function publicSupabaseConfig(environment) {
 
 const out = new URL("../dist/", import.meta.url);
 const runtime = [
-  "security.js", "data.js", "engine.js", "store.js", "webintel.js",
+  "i18n.js", "security.js", "data.js", "engine.js", "store.js", "webintel.js",
   "opportunity.js", "sources.js", "overture.js", "webai.js", "projects.js", "billing.js", "app.js", "styles.css"
 ];
 
@@ -166,6 +166,13 @@ for (const file of [...runtime, "config.js", "auth.js"]) {
   await writeFile(new URL(hashed, out), minified);
   if (hashed !== file) await rm(new URL(file, out));
   html = html.replaceAll(`src="${file}"`, `src="${hashed}"`).replaceAll(`href="${file}"`, `href="${hashed}"`);
+  if (file === "i18n.js") {
+    for (const page of ["confidentialite.html", "gouvernance.html"]) {
+      const pageUrl = new URL(page, out);
+      const pageHtml = await readFile(pageUrl, "utf8");
+      await writeFile(pageUrl, pageHtml.replaceAll(`src="${file}"`, `src="${hashed}"`));
+    }
+  }
 }
 if (!html.includes("defer src=") || html.includes('src="app.js"') || html.includes('href="styles.css"')) {
   throw new Error("Les assets publiés doivent rester différés et porter leur empreinte.");

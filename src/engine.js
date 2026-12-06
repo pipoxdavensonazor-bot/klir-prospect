@@ -1,12 +1,18 @@
+function ui(fr){
+  var I;
+  try { I = typeof window !== "undefined" ? window.KlirI18n : null; } catch (error) { I = null; }
+  if (I && typeof I.t === "function") return I.t(fr);
+  return fr;
+}
 function normStr(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\b(inc|ltée|ltee|sarl|sas|llc|corp|entreprise|montreal|quebec)\b/g,"").trim().replace(/\s+/g," ");}
 function normPhone(p){return (p||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");}
 function normEmail(e){return (e||"").toLowerCase().trim();}
 function normDomain(d){return (d||"").toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0].trim();}
 function fingerprint(p){return [normStr(p.company_name),normDomain(p.domain||p.website),normPhone(p.phone)].join("|");}
 function industryLabel(key){
-  if(!key||key==="all")return "Tous les secteurs";
+  if(!key||key==="all")return ui("Tous les secteurs");
   const row=KlirData.INDUSTRIES[key];
-  return row?row.label:String(key);
+  return row?ui(row.label):String(key);
 }
 function industryKeys(params){
   const key=params&&params.industry;
@@ -83,7 +89,7 @@ function placeCandidate(cityKey){
 }
 function blockedPlace(status,display,candidates){
   const shown=String(display||"");
-  const title={unsupported:"Lieu non pris en charge",ambiguous:"Lieu ambigu",not_found:"Lieu introuvable",absent:"Lieu absent"}[status]||"Lieu non recherché";
+  const title=ui({unsupported:"Lieu non pris en charge",ambiguous:"Lieu ambigu",not_found:"Lieu introuvable",absent:"Lieu absent"}[status]||"Lieu non recherché");
   let message;
   if(status==="unsupported")message="« "+shown+" » est reconnu, mais n'est pas pris en charge. "+COVERAGE_NOTE+" Aucune autre ville n'est recherchée. La ville affichée dans la liste n'est pas interrogée. Aucun crédit n'est réservé.";
   else if(status==="ambiguous")message="Plusieurs lieux correspondent : "+(candidates||[]).map(item=>item.label).join(" ; ")+". Confirmez un seul lieu. Aucune recherche n'est lancée et aucun crédit n'est réservé tant que le choix n'est pas confirmé. La ville affichée dans la liste n'est pas interrogée. "+COVERAGE_NOTE;
@@ -229,7 +235,7 @@ function contradictionCandidates(place,explicit){
 function contradictionPlace(candidates){
   const place=blockedPlace("ambiguous",candidates.map(item=>item.label).join(" · "),candidates);
   place.title="Lieux en contradiction";
-  place.message="Le texte indique "+candidates[0].label+" et la sélection indique "+candidates[1].label+". Confirmez un seul lieu. Aucune recherche n'est lancée et aucun crédit n'est réservé tant que le choix n'est pas confirmé. "+COVERAGE_NOTE;
+  place.message=ui("Le texte indique ")+candidates[0].label+ui(" et la sélection indique ")+candidates[1].label+ui(". Confirmez un seul lieu. Aucune recherche n'est lancée et aucun crédit n'est réservé tant que le choix n'est pas confirmé. ")+ui(COVERAGE_NOTE);
   return place;
 }
 function confirmedCandidate(candidates,explicit){

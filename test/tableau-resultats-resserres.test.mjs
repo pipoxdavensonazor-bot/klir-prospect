@@ -9,7 +9,7 @@ test("le tableau des résultats porte une classe dédiée et conserve toutes les
   assert.match(app, /class="tbl tbl-results"/);
   assert.match(app, /<colgroup>/);
   for (const header of ["Entreprise / Site", "Secteur", "Ville", "Tél pro", "Email pro", "Website", "Opportunity", "Data Quality", "Relevance", "Source / Collecte"]) {
-    assert.equal(app.includes("<th>" + header + "</th>"), true, "en-tête manquant : " + header);
+    assert.match(app, new RegExp("<th>\\$\\{ui\\(\"" + header.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\"\\)\\}</th>"), "en-tête manquant : " + header);
   }
   assert.match(app, /class="cell-company"/);
   assert.match(app, /class="cell-url"/);
@@ -19,7 +19,7 @@ test("le tableau des résultats porte une classe dédiée et conserve toutes les
   assert.match(app, /class="cell-actions"/);
   assert.match(app, /data-view=/);
   assert.match(app, /data-oid2=/);
-  assert.match(app, /Trouver le courriel</);
+  assert.match(app, /ui\("Trouver le courriel"\)/);
 });
 
 test("les autres tableaux ne reçoivent pas la classe tbl-results", () => {

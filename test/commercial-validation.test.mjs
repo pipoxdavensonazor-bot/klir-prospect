@@ -111,7 +111,7 @@ test("une taille absente reste Non renseigné", async () => {
   assert.equal(sandbox.sizeLabel("11–50"), "11–50");
   assert.equal(app.includes('params.size||"PME"'), false);
   assert.equal(app.includes("sizeLabel(params.size)"), true);
-  assert.equal(app.includes('<option value="" selected>Non renseigné</option>'), true);
+  assert.match(app, /<option value="" selected>'\+ui\("Non renseigné"\)\+'<\/option>/);
 });
 
 test("les exports de 1, 10 et 30 fiches gardent les champs publiés et neutralisent les formules", async () => {

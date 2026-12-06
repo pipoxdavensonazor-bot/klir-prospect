@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const files = [
-  "security.js", "data.js", "engine.js", "store.js", "auth-policy.js", "auth.js", "webintel.js",
+  "i18n.js", "security.js", "data.js", "engine.js", "store.js", "auth-policy.js", "auth.js", "webintel.js",
   "opportunity.js", "sources.js", "overture.js", "webai.js", "projects.js", "server-diagnostic.js", "server-jobs.js", "app.js"
 ];
 
