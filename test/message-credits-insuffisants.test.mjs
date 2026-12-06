@@ -32,7 +32,7 @@ test("le message « Quota mensuel atteint » n'existe plus (le serveur n'a plus 
 
 test("la recherche refusée faute de crédits propose un lien vers #/tarifs", () => {
   assert.match(app, /credits_insuffisants:"Solde de crédits insuffisant\. Aucune recherche lancée, aucun crédit débité\."/);
-  assert.match(app, /outcome==="credits_insuffisants"\?' <a href="#\/tarifs">Voir les Tarifs<\/a>'/);
+  assert.match(app, /outcome==="credits_insuffisants"\?' <a href="#\/tarifs">'\+ui\("Voir les Tarifs"\)\+'<\/a>'/);
   assert.match(app, /const m=\{credits_insuffisants:"Solde de crédits insuffisant\.[^"]*#\/tarifs/);
 });
 
@@ -40,5 +40,5 @@ test("#/offre : l'abonnement se prend depuis Tarifs, sans phrase ambiguë", () =
   const start = app.indexOf("function vOffre(");
   const offre = app.slice(start, app.indexOf("\nfunction ", start + 10));
   assert.doesNotMatch(offre, /aucun paiement n'est ouvert/);
-  assert.match(offre, /L'abonnement se prend depuis la page <a href="#\/tarifs">Tarifs<\/a>/);
+  assert.match(offre, /L'abonnement se prend depuis la page"\)\} <a href="#\/tarifs">\$\{ui\("Tarifs"\)\}<\/a>/);
 });

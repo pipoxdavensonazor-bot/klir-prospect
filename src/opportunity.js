@@ -1,3 +1,9 @@
+function ui(fr){
+  var I;
+  try { I = typeof window !== "undefined" ? window.KlirI18n : null; } catch (error) { I = null; }
+  if (I && typeof I.t === "function") return I.t(fr);
+  return fr;
+}
 var OPP_V = "opportunity_engine_v1";
 var SIGNAL_LABELS = {
   no_active_website: "Aucun site publié sur la fiche",
@@ -129,17 +135,17 @@ function sortedFor(list, mode, svc){var arr = [...list];for (const p of arr) ens
 function plainOpp(s){return String(s == null ? "" : s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\u{25A0}-\u{25FF}\uFE0F\u200D]/gu, "").replace(/[ \t]{2,}/g, " ").replace(/^[ \t]+|[ \t]+$/g, "");}
 function esc(s){s = plainOpp(s);if(window.KlirSecurity&&window.KlirSecurity.html)return window.KlirSecurity.html(s);return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");}
 function breakRows(p){var f = oppCfg().formula;return [["ICP Match × " + f.icp, Math.round((p.opp_icp || 0) * f.icp)], ["Signals × " + f.signal, Math.round((p.opp_signal_score || 0) * f.signal)], ["Need × " + f.need, Math.round((p.opp_need || 0) * f.need)], ["Service Match × " + f.service, Math.round((p.opp_top_service_score || 0) * f.service)]];}
-function drawerOppHTML(p){ensureOpp(p);if (p.opp_score == null) return "<h4>OPPORTUNITY INTELLIGENCE</h4><div class=\"why\">Insufficient Data — additional verification required (Data Quality &lt; 40). Aucune information manquante n'a été inventée.</div>";
+function drawerOppHTML(p){ensureOpp(p);if (p.opp_score == null) return "<h4>"+ui("OPPORTUNITY INTELLIGENCE")+"</h4><div class=\"why\">Insufficient Data — additional verification required (Data Quality &lt; 40). Aucune information manquante n'a été inventée.</div>";
   var rows = breakRows(p);
   var sigs = (p.opp_signals || []).slice(0, 6).map(function(g){var w = oppCfg().signalW[g.signal_name];var label = signalLabel(g.signal_name) || g.evidence || g.signal_name;return "<div class=\"row\"><span>" + esc(label) + " <small>" + esc(g.evidence) + "</small></span><small>poids " + (w != null ? w : "?") + " \u2022 " + Math.round(g.confidence * 100) + "%</small></div>";}).join("");
-  return "<h4>OPPORTUNITY INTELLIGENCE</h4><div class=\"why\"><b>Opportunity Score : " + p.opp_score + "/100</b> " + p.opp_priority_badge + "<br><small>" + esc(displayWhy(p)) + " Confiance : " + p.opp_confidence + " \u2022 " + p.opp_at + " \u2022 " + p.opp_version + "</small></div>"
+  return "<h4>"+ui("OPPORTUNITY INTELLIGENCE")+"</h4><div class=\"why\"><b>Opportunity Score : " + p.opp_score + "/100</b> " + p.opp_priority_badge + "<br><small>" + esc(displayWhy(p)) + " Confiance : " + p.opp_confidence + " \u2022 " + p.opp_at + " \u2022 " + p.opp_version + "</small></div>"
     + "<h4>WHY " + p.opp_score + "?</h4>"
     + rows.map(function(r){return "<div class=\"row\"><span>" + esc(r[0]) + "</span><b>+" + r[1] + "</b></div>";}).join("")
-    + "<div class=\"row\"><span><b>Total</b></span><b>" + p.opp_score + "/100</b></div>"
-    + "<h4>KEY SIGNALS</h4>" + sigs;}
+    + "<div class=\"row\"><span><b>"+ui("Total")+"</b></span><b>" + p.opp_score + "/100</b></div>"
+    + "<h4>"+ui("KEY SIGNALS")+"</h4>" + sigs;}
 function topHTML(ids){try{var all = window.KlirStore.S.prospects.filter(function(p){return ids.indexOf(p.id) >= 0;});for (const p of all) ensureOpp(p);var scored = all.filter(function(p){return p.opp_score != null;}).sort(function(a,b){return b.opp_score - a.opp_score;});if (!scored.length) return "";var top3 = scored.slice(0, 3);
-var cards = top3.map(function(p, ix){return "<div class=\"card stat\"><span>#" + (ix + 1) + " " + esc(p.company_name) + "</span><b>" + p.opp_score + "</b><small>" + p.opp_priority_badge + " \u2022 Q" + p.dq + "</small><br><button data-view=\"" + esc(p.id) + "\">View</button></div>";}).join("");
-return "<h3>TOP OPPORTUNITIES</h3><div class=\"grid4\">" + cards + "</div>";}catch(e){return "";}}
+var cards = top3.map(function(p, ix){return "<div class=\"card stat\"><span>#" + (ix + 1) + " " + esc(p.company_name) + "</span><b>" + p.opp_score + "</b><small>" + p.opp_priority_badge + " \u2022 Q" + p.dq + "</small><br><button data-view=\"" + esc(p.id) + "\">"+ui("View")+"</button></div>";}).join("");
+return "<h3>"+ui("TOP OPPORTUNITIES")+"</h3><div class=\"grid4\">" + cards + "</div>";}catch(e){return "";}}
 function dashStats(){try{var all = window.KlirStore.S.prospects.map(function(p){return ensureOpp(p);});var hi = all.filter(function(p){return p.opp_score != null && p.opp_score >= 75;}).length;var vh = all.filter(function(p){return p.opp_priority === "VERY HIGH";}).length;
-return "<div class=\"grid4\">" + [["HIGH+", hi], ["VERY HIGH", vh]].map(function(kv){return "<div class=\"card stat\"><span>" + kv[0] + "</span><b>" + kv[1] + "</b></div>";}).join("") + "</div>";}catch(e){return "";}}
+return "<div class=\"grid4\">" + [["HIGH+", hi], ["VERY HIGH", vh]].map(function(kv){return "<div class=\"card stat\"><span>" + ui(kv[0]) + "</span><b>" + kv[1] + "</b></div>";}).join("") + "</div>";}catch(e){return "";}}
 window.OppEngine = {cfg: oppCfg, attach: attachOpp, ensure: ensureOpp, parse: parseOpp, match: matchOpp, sorted: sortedFor, drawerHTML: drawerOppHTML, topHTML: topHTML, dashStats: dashStats, leadBadge: leadBadge, topServiceLabel: topServiceLabel, signalLabel: signalLabel, priority: oppPriority, version: OPP_V, services: OPP_SERVICES};

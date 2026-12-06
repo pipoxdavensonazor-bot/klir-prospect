@@ -240,7 +240,7 @@ test("interface : bouton par fiche, lot de 25 au plus, note de conformité, lect
   const auth = await readFile(new URL("../src/auth.js", import.meta.url), "utf8");
   const jobs = await readFile(new URL("../src/server-jobs.js", import.meta.url), "utf8");
   assert.match(app, /data-findmail=/);
-  assert.match(app, /Trouver le courriel</);
+  assert.match(app, /ui\("Trouver le courriel"\)/);
   assert.match(app, /id="findMailSel"/);
   assert.match(app, /\.slice\(0,25\)/);
   assert.match(app, /LCAP, à la Loi 25 et au RGPD/);

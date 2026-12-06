@@ -50,10 +50,11 @@ test("les icônes ont les tailles annoncées", async () => {
 });
 
 test("Connexion, Inscription et Démo ouvrent trois écrans distincts", () => {
-  assert.match(app, /class="land-actions"><a href="#\/login">Connexion<\/a><a href="#\/register">Inscription<\/a><a class="cta" href="#\/demo">Démo<\/a><a href="#\/tarifs">Tarifs<\/a>/);
-  assert.match(app, /aria-label="Navigation principale"/);
+  assert.match(app, /href="#\/login">\$\{ui\("Connexion"\)\}<\/a><a href="#\/register">\$\{ui\("Inscription"\)\}<\/a><a class="cta" href="#\/demo">\$\{ui\("Démo"\)\}<\/a><a href="#\/tarifs">\$\{ui\("Tarifs"\)\}<\/a>/);
+  assert.match(app, /aria-label="\$\{ui\("Navigation principale"\)\}"/);
+  assert.match(app, /data-set-lang/);
   assert.match(app, /aria-controls="sideNav" aria-expanded="false"/);
-  assert.match(app, /\$\{register\?"Inscription":"Connexion"\}/);
+  assert.match(app, /\$\{register\?ui\("Inscription"\):ui\("Connexion"\)\}/);
   assert.doesNotMatch(app, /service[_-]?role|SUPABASE_SERVICE_ROLE_KEY/);
 });
 

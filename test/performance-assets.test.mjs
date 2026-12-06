@@ -20,6 +20,7 @@ function assertLongCacheRules(raw) {
 }
 
 const SCRIPT_ORDER = [
+  "i18n.js",
   "config.js",
   "security.js",
   "data.js",
@@ -36,9 +37,9 @@ const SCRIPT_ORDER = [
   "app.js"
 ];
 
-test("les 14 scripts restent dans l’ordre et ne bloquent plus l’analyse", () => {
+test("les scripts restent dans l’ordre et ne bloquent plus l’analyse", () => {
   const tags = [...html.matchAll(/<script\b([^>]*)><\/script>/g)].map((match) => match[1]);
-  assert.equal(tags.length, 14);
+  assert.equal(tags.length, SCRIPT_ORDER.length);
   const sources = tags.map((attributes) => {
     assert.match(attributes, /(^|\s)defer(\s|$)/);
     assert.equal(attributes.includes("async"), false);

@@ -20,6 +20,13 @@ import {
 import { createServerDiagnostic, createServerCycle, publicDiagnosticBody, publicCycleBody } from "./server-diagnostic.js";
 import { awaitServerJob, listRecoverableServerJobs, readServerJobPlaces } from "./server-jobs.js";
 
+function ui(fr){
+  var I;
+  try { I = typeof window !== "undefined" ? window.KlirI18n : null; } catch (error) { I = null; }
+  if (I && typeof I.t === "function") return I.t(fr);
+  return fr;
+}
+
 const CALLBACK_KEY = "klir-auth-callback";
 const config = window.__KLIR_CONFIG__ || {};
 const configured = Boolean(config.supabaseUrl && config.supabasePublishableKey);

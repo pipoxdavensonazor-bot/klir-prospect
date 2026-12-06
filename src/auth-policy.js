@@ -1,3 +1,9 @@
+function ui(fr){
+  var I;
+  try { I = typeof window !== "undefined" ? window.KlirI18n : null; } catch (error) { I = null; }
+  if (I && typeof I.t === "function") return I.t(fr);
+  return fr;
+}
 export const CONFIRM_PHRASE = "SUPPRIMER";
 
 const OTP_TYPES = new Set(["signup", "email", "recovery", "invite", "magiclink", "email_change"]);

@@ -340,7 +340,7 @@ test("la taille inconnue, la date de collecte et le site absent ont un libellé 
   const helpers = app.slice(app.indexOf("function sizeLabel"), app.indexOf("function spendCredits"));
   const sandbox = { Date };
   vm.createContext(sandbox);
-  vm.runInContext(helpers, sandbox);
+  vm.runInContext("var ui=function(fr){return fr};"+helpers, sandbox);
   assert.equal(sandbox.sizeLabel(""), "Non renseigné");
   assert.equal(sandbox.sizeLabel("51–200"), "51–200");
   assert.equal(sandbox.collectedLabel(""), "");
@@ -378,7 +378,7 @@ test("un score élevé reste une suggestion et une date non vérifiée n'est pas
   const helpers = app.slice(app.indexOf("function sizeLabel"), app.indexOf("function spendCredits"));
   const sandbox = { Date };
   vm.createContext(sandbox);
-  vm.runInContext(helpers, sandbox);
+  vm.runInContext("var ui=function(fr){return fr};"+helpers, sandbox);
   const scored = sandbox.radarSuggestion({
     company_name: "Schwartz's",
     industry: "Restauration",

@@ -136,7 +136,7 @@ test("les autres secteurs restent limités aux nœuds et l'export n'invente pas 
   ui.KlirStore = { S: {} };
   vm.createContext(ui);
   vm.runInContext(security, ui);
-  vm.runInContext(helpers, ui);
+  vm.runInContext("var ui=function(fr){return fr};"+helpers, ui);
   const csv = ui.exportCsvText([{
     company_name: "Atelier Nord",
     industry: "Construction / Rénovation",

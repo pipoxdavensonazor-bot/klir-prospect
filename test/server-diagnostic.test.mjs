@@ -197,7 +197,8 @@ test("la réponse du cycle est filtrée : pas de champ inattendu ni de code libr
 test("le bouton Lancer un cycle est dans la carte admin et n'écrit la réponse qu'en texte", async () => {
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
   const card = app.slice(app.indexOf("function serverDiagnosticCard"), app.indexOf("function vTrialSettings"));
-  assert.match(card, /signed&&admin\?'<button[^']*id="serverDiagnosticBtn"[^']*<button type="button" id="serverCycleBtn">Lancer un cycle<\/button>'/);
+  assert.match(card, /signed&&admin\?'<button type="button" class="cta" id="serverDiagnosticBtn">/);
+  assert.match(card, /id="serverCycleBtn">'\+ui\("Lancer un cycle"\)\+'<\/button>'/);
   assert.match(app, /out\.textContent=JSON\.stringify\(result,null,2\)/);
   assert.doesNotMatch(app, /serverCycleResult[^;]*innerHTML/);
 });
