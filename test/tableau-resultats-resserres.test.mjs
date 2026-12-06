@@ -8,7 +8,7 @@ const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8"
 test("le tableau des résultats porte une classe dédiée et conserve toutes les colonnes", () => {
   assert.match(app, /class="tbl tbl-results"/);
   assert.match(app, /<colgroup>/);
-  for (const header of ["Entreprise / Site", "Secteur", "Ville", "Tél pro", "Email pro", "🌐 Website", "🔥 Opportunity", "Data Quality", "Relevance", "Source / Collecte"]) {
+  for (const header of ["Entreprise / Site", "Secteur", "Ville", "Tél pro", "Email pro", "Website", "Opportunity", "Data Quality", "Relevance", "Source / Collecte"]) {
     assert.equal(app.includes("<th>" + header + "</th>"), true, "en-tête manquant : " + header);
   }
   assert.match(app, /class="cell-company"/);
